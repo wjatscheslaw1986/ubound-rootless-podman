@@ -1,0 +1,33 @@
+name: Build and Publish
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    
+    - uses: actions/checkout@v4
+    - uses: docker/setup-buildx-action@v3
+    
+    - name: Build and Push
+      uses: docker/build-push-action@v6
+      with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/wjatscheslaw1986/unbound:latest
+            ghcr.io/wjatscheslaw1986/unbound:${{ github.sha }}
+            docker.io/vmikhailov/unbound:latest
+            docker.io/vmikhailov/unbound:${{ github.sha }}

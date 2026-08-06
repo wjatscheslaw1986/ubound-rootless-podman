@@ -1,5 +1,10 @@
 #!/bin/bash
 
+if [ "$(id -u)" = 0 ]; then
+  echo "Please, don't run this script as root"
+  exit 1
+fi
+
 SERVICE_NAME=${1:-unbound}
 SUBUID_BLOCK_INDEX=${2:-0}
 BLOCK_SIZE=${3:-65536}
@@ -36,16 +41,16 @@ fi
 find $HOME/$SERVICE_NAME/ -type f -exec chmod 644 {} + 
 find $HOME/$SERVICE_NAME/ -type d -exec chmod 755 {} + 
 
-if [ "$(id -u)" != 0 ]; then
+#if [ "$(id -u)" != 0 ]; then
 	echo "IMPORTANT: run following commands manually:"
 	echo "sudo find $HOME/$SERVICE_NAME/ -type f -not -name "root.hints" -exec chown $HOST_USER_UID:$HOST_USER_UID {} +"
 	echo "sudo find $HOME/$SERVICE_NAME/ -type d -exec chown $HOST_USER_UID:$HOST_USER_UID {} +"
 	echo "sudo chown 0:0 $HOME/$SERVICE_NAME/dns/root.hints"
-else
-	find $HOME/$SERVICE_NAME/ -type f -not -name "root.hints" -exec chown $HOST_USER_UID:$HOST_USER_UID {} + 
-	find $HOME/$SERVICE_NAME/ -type d -exec chown $HOST_USER_UID:$HOST_USER_UID {} +
-	chown 0:0 $HOME/$SERVICE_NAME/dns/root.hints
-fi
+#else
+#	find $HOME/$SERVICE_NAME/ -type f -not -name "root.hints" -exec chown $HOST_USER_UID:$HOST_USER_UID {} + 
+#	find $HOME/$SERVICE_NAME/ -type d -exec chown $HOST_USER_UID:$HOST_USER_UID {} +
+#	chown 0:0 $HOME/$SERVICE_NAME/dns/root.hints
+#fi
 
 servicepath=$HOME/.config/systemd/user/podman-$SERVICE_NAME.service
 
@@ -55,7 +60,7 @@ Description=Podman unbound container service
 Before=network.target
 
 [Service]
-ExecStart=$HOME/.local/bin/unbound_run.sh $SERVICE_NAME localhost/$SERVICE_NAME 1
+ExecStart=$HOME/.local/bin/unbound_run.sh $SERVICE_NAME localhost/$SERVICE_NAME $SUBUID_BLOCK_INDEX
 #ExecStartPost=/usr/bin/curl -o $HOME/$SERVICE_NAME/root/root.hints https://www.internic.net/domain/named.cache
 ExecStop=/usr/bin/podman stop --ignore $SERVICE_NAME
 #ExecStopPost=/usr/bin/podman rm --force $SERVICE_NAME

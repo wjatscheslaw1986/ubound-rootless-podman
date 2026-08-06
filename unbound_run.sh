@@ -2,6 +2,12 @@
 
 set -Eeuo pipefail
 
+# check a user isn't root
+if [ "$(id -u)" = 0 ]; then
+  echo "Please, don't run this script as root"
+  exit 1
+fi
+
 SERVICE_NAME=${1:-unbound}
 IMAGE=${2:-localhost/unbound}
 SUBUID_BLOCK_INDEX=${3:-0}

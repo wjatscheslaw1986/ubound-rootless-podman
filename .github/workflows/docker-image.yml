@@ -43,5 +43,3 @@ jobs:
           tags: |
             ghcr.io/wjatscheslaw1986/unbound:latest
             ghcr.io/wjatscheslaw1986/unbound:${{ github.sha }}
-            docker.io/vmikhailov/unbound:latest
-            docker.io/vmikhailov/unbound:${{ github.sha }}

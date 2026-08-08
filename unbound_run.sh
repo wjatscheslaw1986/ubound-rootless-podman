@@ -57,6 +57,7 @@ podman image exists "$IMAGE" ||
 # Replace the shell with Podman so signals propagate directly, using 'exec':
 exec podman run \
     --rm -it \
+    --read-only \
     --cap-drop=ALL \
     --cap-add=NET_BIND_SERVICE \
     --cap-add=SETUID \

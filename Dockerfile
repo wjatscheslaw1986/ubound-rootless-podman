@@ -131,6 +131,6 @@ EXPOSE 53/udp
 EXPOSE 853/tcp
 EXPOSE 853/udp
 
-HEALTHCHECK --interval=30s --timeout=30s --start-period=10s --retries=3 CMD drill @127.0.0.1 . NS || exit 1
+HEALTHCHECK --interval=30s --timeout=20s --start-period=10s --retries=10 CMD drill @127.0.0.1 . NS || exit 1
 
 CMD ["/usr/local/sbin/unbound", "-c", "/usr/local/etc/unbound/unbound.conf"]

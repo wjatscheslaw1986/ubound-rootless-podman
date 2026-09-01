@@ -197,7 +197,7 @@ podman top <container> huser,user,hpid,pid
 
 ### Check the Unbound configuration
 
-The image contains `unbound-checkconf`. To validate a configuration:
+The image contains `unbound-checkconf`. To validate the configuration:
 
 ```bash
 podman run --rm \

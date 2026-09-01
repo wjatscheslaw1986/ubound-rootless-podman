@@ -38,8 +38,8 @@ fi
 #echo 'wget https://www.internic.net/domain/named.cache -O $HOME/unbound/root/root.hints' >> /etc/cron.monthly/curl_root_name_hints.sh
 #chmod +x /etc/cron.monthly/curl_root_name_hints.sh
 
-find $HOME/$SERVICE_NAME/ -type f -exec chmod 644 {} + 
-find $HOME/$SERVICE_NAME/ -type d -exec chmod 755 {} + 
+find $HOME/$SERVICE_NAME/ -type f -exec chmod 644 {} +
+find $HOME/$SERVICE_NAME/ -type d -exec chmod 755 {} +
 
 #if [ "$(id -u)" != 0 ]; then
 	echo "IMPORTANT: run following commands manually:"
